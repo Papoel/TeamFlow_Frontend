@@ -1,0 +1,30 @@
+<div class="home-container">
+  <h1>Bienvenue sur TeamFlow</h1>
+  
+  <!-- Utilisateur non connecté -->
+  <div *ngIf="!isLoggedIn">
+    <p>Testez le login et la sécurité de l'application.</p>
+    <div class="btn-group">
+      <button class="btn-primary" (click)="goToLogin()">Se connecter</button>
+    </div>
+  </div>
+
+  <!-- Utilisateur connecté -->
+  <div *ngIf="isLoggedIn" class="user-info">
+    <div class="welcome-message">
+      <h2>👤 Bonjour {{ userInfo?.username || userInfo?.nni || 'Utilisateur' }} !</h2>
+      <p class="role-badge" *ngIf="userInfo?.roles">
+        🔒 {{ userInfo.roles[0] || 'USER' }}
+      </p>
+    </div>
+
+    <div class="user-details">
+      <p><strong>NNI:</strong> {{ userInfo?.username || userInfo?.nni }}</p>
+      <p *ngIf="userInfo?.exp"><strong>Session expire:</strong> {{ userInfo.exp * 1000 | date:'short' }}</p>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn-secondary" (click)="logout()">🚪 Se déconnecter</button>
+    </div>
+  </div>
+</div>
